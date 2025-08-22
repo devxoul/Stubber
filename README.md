@@ -50,10 +50,29 @@ When a function contains an escaped parameter, use `escaping()` on arguments.
 
 ## Installation
 
+### Podfile
+
 ```ruby
 pod 'Stubber'
+```
+
+### Package.swift
+
+```swift
+let package = Package(
+  name: "MyAwesomApp",
+  dependencies: [
+    .package(url: "https://github.com/devxoul/Stubber.git", .upToNextMajor(from: "1.5.3"))
+  ],
+  targets: [
+    .target(name: "MyAwesomApp", dependencies: ...),
+    .target(name: "MyAwesomAppTests", dependencies: ["MyAwesomApp", "Stubber"])
+  ]
+)
 ```
 
 ## License
 
 Stubber is under MIT license. See the [LICENSE](LICENSE) for more info.
+
+
